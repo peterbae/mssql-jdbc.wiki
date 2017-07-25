@@ -12,11 +12,17 @@ Basically, we are going to manually perform the steps from Appveyor.yml:
 
 > cd AE_Certificates
 
-> openssl req -newkey rsa:2048 -x509 -keyout cakey.pem -out cacert.pem -days 3650 -subj "/C=US/ST=WA/L=Redmond/O=Microsoft Corporation/OU=SQL Server/CN=JDBC Driver" -nodes
+> $cert = New-SelfSignedCertificate -dns "AlwaysEncryptedCert" -CertStoreLocation Cert:CurrentUser\My
 
-> openssl pkcs12 -export -in cacert.pem -inkey cakey.pem -out identity.p12 -password pass:password
+> $pwd = ConvertTo-SecureString -String "password" -Force -AsPlainText
 
-> keytool -importkeystore -destkeystore clientcert.jks -deststorepass password -srckeystore identity.p12 -srcstoretype PKCS12 -srcstorepass password
+> $path = 'cert:\CurrentUser\My\' + $cert.thumbprint
+
+> $certificate = Export-PfxCertificate -cert $path -FilePath cert.pfx -Password $pwd 
+
+> Get-ChildItem -path cert:\CurrentUser\My > certificate.txt
+
+> keytool -importkeystore -srckeystore cert.pfx -srcstoretype pkcs12 -destkeystore clientcert.jks -deststoretype JKS -srcstorepass password -deststorepass password   
 
 > keytool -list -v -keystore clientcert.jks -storepass "password" > JavaKeyStore.txt
 
@@ -36,17 +42,11 @@ Basically, we are going to manually perform the steps from travis.yml:
 
 > cd AE_Certificates
 
-> $cert = New-SelfSignedCertificate -dns "AlwaysEncryptedCert" -CertStoreLocation Cert:CurrentUser\My
+> openssl req -newkey rsa:2048 -x509 -keyout cakey.pem -out cacert.pem -days 3650 -subj "/C=US/ST=WA/L=Redmond/O=Microsoft Corporation/OU=SQL Server/CN=JDBC Driver" -nodes
 
-> $pwd = ConvertTo-SecureString -String "password" -Force -AsPlainText
+> openssl pkcs12 -export -in cacert.pem -inkey cakey.pem -out identity.p12 -password pass:password
 
-> $path = 'cert:\CurrentUser\My\' + $cert.thumbprint
-
-> $certificate = Export-PfxCertificate -cert $path -FilePath cert.pfx -Password $pwd 
-
-> Get-ChildItem -path cert:\CurrentUser\My > certificate.txt
-
-> keytool -importkeystore -srckeystore cert.pfx -srcstoretype pkcs12 -destkeystore clientcert.jks -deststoretype JKS -srcstorepass password -deststorepass password   
+> keytool -importkeystore -destkeystore clientcert.jks -deststorepass password -srckeystore identity.p12 -srcstoretype PKCS12 -srcstorepass password
 
 > keytool -list -v -keystore clientcert.jks -storepass "password" > JavaKeyStore.txt
 
