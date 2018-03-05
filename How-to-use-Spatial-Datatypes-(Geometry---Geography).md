@@ -57,6 +57,8 @@ To read Geometry / Geography column:
 The same can be done for Geography counterpart, using a Geography column and getGeography method.
 
 ###  Limitations of Spatial Datatypes
-1 - The spatial sub-datatypes **CircularString**, **CompoundCurve**, **CurvePolygon**, and **FullGlobe** are only supported starting from SQL Server 2012 and above.
-2 - Always Encrypted cannot be used with spatial datatypes.
-3 - TVP and BulkCopy are currently not supported with spatial datatypes.
+1- The spatial sub-datatypes **CircularString**, **CompoundCurve**, **CurvePolygon**, and **FullGlobe** are only supported starting from SQL Server 2012 and above.
+
+2- Always Encrypted cannot be used with spatial datatypes.
+
+3- TVP and BulkCopy are currently not supported with spatial datatypes.
