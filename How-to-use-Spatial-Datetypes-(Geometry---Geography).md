@@ -26,7 +26,7 @@ This will create a LINESTRING Geometry object with Spatial Reference System Iden
 
 This will create a Geometry and Geography object that is equivalent to the ones created from the WKT previously.
 
-###  Inserting a Geometry / Geography object
+###  Working with a Geometry / Geography object
 
 Assuming you have a table on SQL Server like this:
 
@@ -36,9 +36,27 @@ CREATE TABLE sampleTable (c1 geometry)
 
 A sample script to insert a Geometry value:
 
+``` 
         String geoWKT = "LINESTRING(1 0, 0 1, -1 0)";
         Geometry geomWKT = Geometry.STGeomFromText(geoWKT, 0);
-        Geography geogWKT = Geography.STGeomFromText(geoWKT, 4326);
-PreparedStatement pstmt = con.prepareStatement("insert into sampleTable values (?)");   
-pstmt.setGeometry(1, geomWKT);  
-pstmt.execute();
+        PreparedStatement pstmt = con.prepareStatement("insert into sampleTable values (?)");   
+        pstmt.setGeometry(1, geomWKT);  
+        pstmt.execute();
+``` 
+
+The same can be done for Geography counterpart, using a Geography column and setGeography method.
+
+To read Geometry / Geography column:
+
+``` 
+        SQLServerResultSet rs = (SQLServerResultSet) stmt.executeQuery("select * from sampleTable ");   
+        rs.next();          
+        rs.getGeometry(1);
+``` 
+
+The same can be done for Geography counterpart, using a Geography column and getGeography method.
+
+###  Limitations of Spatial Datatypes
+1 - The spatial sub-datatypes **CircularString**, **CompoundCurve**, **CurvePolygon**, and **FullGlobe** are only supported starting from SQL Server 2012 and above.
+2 - Always Encrypted cannot be used with spatial datatypes.
+3 - TVP and BulkCopy are currently not supported with spatial datatypes.
