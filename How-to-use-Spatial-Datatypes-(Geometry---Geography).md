@@ -7,9 +7,9 @@ There are two main ways to create a Geometry / Geography object - either convert
 1. Creating from WKT:
 
 ```
-        String geoWKT = "LINESTRING(1 0, 0 1, -1 0)";
-        Geometry geomWKT = Geometry.STGeomFromText(geoWKT, 0);
-        Geography geogWKT = Geography.STGeomFromText(geoWKT, 4326);
+String geoWKT = "LINESTRING(1 0, 0 1, -1 0)";
+Geometry geomWKT = Geometry.STGeomFromText(geoWKT, 0);
+Geography geogWKT = Geography.STGeomFromText(geoWKT, 4326);
 ```   
 
 This will create a LINESTRING Geometry object with Spatial Reference System Identifier (SRID) 0, and a Geography object with SRID 4326.
@@ -17,11 +17,11 @@ This will create a LINESTRING Geometry object with Spatial Reference System Iden
 2. Creating from WKB:
 
 ``` 
-        byte[] geomWKB = Hex.decodeHex("00000000010403000000000000000000F03F00000000000000000000000000000000000000000000F03F000000000000F0BF000000000000000001000000010000000001000000FFFFFFFF0000000002".toCharArray());
-        byte[] geogWKB = Hex.decodeHex("E61000000104030000000000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000000000000000F0BF01000000010000000001000000FFFFFFFF0000000002".toCharArray());
+byte[] geomWKB = Hex.decodeHex("00000000010403000000000000000000F03F00000000000000000000000000000000000000000000F03F000000000000F0BF000000000000000001000000010000000001000000FFFFFFFF0000000002".toCharArray());
+byte[] geogWKB = Hex.decodeHex("E61000000104030000000000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000000000000000F0BF01000000010000000001000000FFFFFFFF0000000002".toCharArray());
 
-        Geometry geomWKT = Geometry.deserialize(geomWKB);
-        Geography geogWKT = Geography.deserialize(geogWKB);
+Geometry geomWKT = Geometry.deserialize(geomWKB);
+Geography geogWKT = Geography.deserialize(geogWKB);
 ``` 
 
 This will create a Geometry and Geography object that is equivalent to the ones created from the WKT previously.
@@ -37,11 +37,11 @@ CREATE TABLE sampleTable (c1 geometry)
 A sample script to insert a Geometry value:
 
 ``` 
-        String geoWKT = "LINESTRING(1 0, 0 1, -1 0)";
-        Geometry geomWKT = Geometry.STGeomFromText(geoWKT, 0);
-        PreparedStatement pstmt = con.prepareStatement("insert into sampleTable values (?)");   
-        pstmt.setGeometry(1, geomWKT);  
-        pstmt.execute();
+String geoWKT = "LINESTRING(1 0, 0 1, -1 0)";
+Geometry geomWKT = Geometry.STGeomFromText(geoWKT, 0);
+PreparedStatement pstmt = con.prepareStatement("insert into sampleTable values (?)");   
+pstmt.setGeometry(1, geomWKT);  
+pstmt.execute();
 ``` 
 
 The same can be done for Geography counterpart, using a Geography column and setGeography method.
@@ -49,9 +49,9 @@ The same can be done for Geography counterpart, using a Geography column and set
 To read Geometry / Geography column:
 
 ``` 
-        SQLServerResultSet rs = (SQLServerResultSet) stmt.executeQuery("select * from sampleTable ");   
-        rs.next();          
-        rs.getGeometry(1);
+SQLServerResultSet rs = (SQLServerResultSet) stmt.executeQuery("select * from sampleTable ");   
+rs.next();          
+rs.getGeometry(1);
 ``` 
 
 The same can be done for Geography counterpart, using a Geography column and getGeography method.
