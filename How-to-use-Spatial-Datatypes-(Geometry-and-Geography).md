@@ -1,4 +1,4 @@
-Spatial datatypes (Geometry and Geography) are supported starting JDBC Driver preview release 6.5.0. Spatial datatypes are not supported with stored procedures, TVP, BulkCopy, and AE for now. This page shows various use cases of Geometry and Geography data types with JDBC Driver. For an overview on spatial datatypes, check [Spatial Data Types Overview](https://docs.microsoft.com/en-us/sql/relational-databases/spatial/spatial-data-types-overview) page.
+Spatial datatypes (Geometry and Geography) are supported starting JDBC Driver preview release 6.5.0. Spatial datatypes are not supported with stored procedures, Table Valued Parameters (TVP), BulkCopy, and AE for now. This page shows various use cases of Geometry and Geography data types with JDBC Driver. For an overview on spatial datatypes, check [Spatial Data Types Overview](https://docs.microsoft.com/en-us/sql/relational-databases/spatial/spatial-data-types-overview) page.
 
 ###  Creating a Geometry / Geography object
 
@@ -61,4 +61,4 @@ The same can be done for Geography counterpart, using a Geography column and get
 
 2- Always Encrypted cannot be used with spatial datatypes.
 
-3- stored procedures, TVP and BulkCopy are currently not supported with spatial datatypes.
+3- Stored procedures, TVP and BulkCopy are currently not supported with spatial datatypes.
