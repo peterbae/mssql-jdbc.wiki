@@ -24,7 +24,7 @@ Calling **SQLServerConnection.setUseBulkCopyForBatchInsert(true)** enables this 
 
 **SQLServerConnection.getUseBulkCopyForBatchInsert()** retrieves the current value for **useBulkCopyForBatchInsert** connection property.
 
-Note that the value for **useBulkCopyForBatchInsert** is fixed for every PreparedStatement at the initialization, and subsequent calls to **SQLServerConnection.setUseBulkCopyForBatchInsert()** will not affect the already created PreparedStatement with regard to the value for **useBulkCopyForBatchInsert**.
+Note that the value for **useBulkCopyForBatchInsert** stays constant for each PreparedStatement at the time of its initialization, and subsequent calls to **SQLServerConnection.setUseBulkCopyForBatchInsert()** will not affect the already created PreparedStatement with regard to the value for **useBulkCopyForBatchInsert**.
 
 ## Limitations
 
