@@ -22,7 +22,9 @@ connection = DriverManager.getConnection("jdbc:sqlserver://localhost;userName=us
 
 Calling **SQLServerConnection.setUseBulkCopyForBatchInsert(true)** enables this feature.
 
-**SQLServerConnection.getUseBulkCopyForBatchInsert()** retrieves the current value for **useBulkCopyForBatchInsert **connection property.
+**SQLServerConnection.getUseBulkCopyForBatchInsert()** retrieves the current value for **useBulkCopyForBatchInsert** connection property.
+
+Note that the value for **useBulkCopyForBatchInsert** is fixed for every PreparedStatement at the initialization, and subsequent calls to **SQLServerConnection.setUseBulkCopyForBatchInsert()** will not affect the already created PreparedStatement with regard to the value for **useBulkCopyForBatchInsert**.
 
 ## Limitations
 
