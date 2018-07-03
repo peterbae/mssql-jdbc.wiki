@@ -10,7 +10,7 @@ There are two prerequisites to enable Bulk Copy API for batch insert.
 
 There are two ways to enable Bulk Copy API for batch insert.
 
-1. Enabling with connection property:
+## Enabling with connection property:
 
 Adding **useBulkCopyForBatchInsert=true;** enables this feature.
 
