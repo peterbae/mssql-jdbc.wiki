@@ -10,7 +10,7 @@ There are two prerequisites to enable Bulk Copy API for batch insert.
 
 There are two ways to enable Bulk Copy API for batch insert.
 
-### Enabling with connection property:
+### 1. Enabling with connection property:
 
 Adding **useBulkCopyForBatchInsert=true;** enables this feature.
 
@@ -18,7 +18,7 @@ Adding **useBulkCopyForBatchInsert=true;** enables this feature.
 connection = DriverManager.getConnection("jdbc:sqlserver://localhost;userName=user;password=password;database=test;useBulkCopyForBatchInsert=true;");
 ```
 
-2. Enabling with setUseBulkCopyForBatchInsert() method from SQLServerConnection object:
+### 2. Enabling with setUseBulkCopyForBatchInsert() method from SQLServerConnection object:
 
 Calling SQLServerConnection.setUseBulkCopyForBatchInsert(true) enables this feature.
 
