@@ -8,7 +8,7 @@ There are two prerequisites to enable Bulk Copy API for batch insert.
 
 ## Enabling Bulk Copy API for batch insert
 
-There are two ways to enable Bulk Copy API for batch insert.
+There are three ways to enable Bulk Copy API for batch insert.
 
 ### 1. Enabling with connection property:
 
@@ -26,12 +26,16 @@ Calling **SQLServerConnection.setUseBulkCopyForBatchInsert(true)** enables this 
 
 Note that the value for **useBulkCopyForBatchInsert** stays constant for each PreparedStatement at the time of its initialization, and subsequent calls to **SQLServerConnection.setUseBulkCopyForBatchInsert()** will not affect the already created PreparedStatement with regard to the value for **useBulkCopyForBatchInsert**.
 
+### 3. Enabling with setUseBulkCopyForBatchInsert() method from SQLServerDataSource object:
+
+Similar to above, but using SQLServerDataSource to create a SQLServerConnection object. Both methods achieve the same result.
+
 ## Limitations
 
 There are currently these limitations that apply to this feature.
 
-1. The insert query cannot contain INSERT-SELECT queries (e.g. INSERT INTO TABLE **SELECT * FROM TABLE2**).
-2. The insert query cannot contain multiple VALUE expressions (e.g. INSERT INTO TABLE VALUES **(1, 2) (3, 4)**)
-3. The insert query cannot be followed by the OPTION clause, or be joined with other queries that are not part of the INSERT query.
+1. Insert queries that contain INSERT-SELECT expressions (e.g. INSERT INTO TABLE **SELECT * FROM TABLE2**) are not supported.
+2. Insert queries that contain multiple VALUE expressions (e.g. INSERT INTO TABLE VALUES **(1, 2) (3, 4)**) are not supported.
+3. Insert queries that are followed by the OPTION clause or joined with other queries that are not part of the INSERT query are not supported.
 
 If the query fails due to non-SQL server related errors, the driver will log the error message and fallback to the original logic for batch insert.
