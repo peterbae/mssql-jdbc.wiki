@@ -30,7 +30,7 @@ Calling **SQLServerConnection.setUseBulkCopyForBatchInsert(true)** enables this 
 
 Note that the value for **useBulkCopyForBatchInsert** stays constant for each PreparedStatement at the time of its initialization, and subsequent calls to **SQLServerConnection.setUseBulkCopyForBatchInsert()** will not affect the value of **useBulkCopyForBatchInsert** for any existing PreparedStatements.
 
-### 3. Enabling with setUseBulkCopyForBatchInsert() method from SQLServerDataSource object:
+### 3. Enabling with `setUseBulkCopyForBatchInsert()` method from SQLServerDataSource object:
 
 Similar to above, but using SQLServerDataSource to create a SQLServerConnection object. Both methods achieve the same result.
 
