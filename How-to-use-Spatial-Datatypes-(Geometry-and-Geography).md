@@ -56,6 +56,37 @@ rs.getGeometry(1);
 
 The same can be done for the Geography counterpart, using a Geography column and **getGeography()** method.
 
+## Newly introduced APIs
+
+These are the new public APIs that have been introduced with this addition, in the classes **SQLServerPreparedStatement**, **SQLServerResultSet**, **Geometry**, and **Geography**.
+
+### SQLServerPreparedStatement
+
+|Method|Description|
+|:------|:----------|
+|void setGeometry(int n, Geometry x)| Sets the designated parameter to the given microsoft.sql.Geometry Class object.
+|void setGeography(int n, Geography x)| Sets the designated parameter to the given microsoft.sql.Geography Class object.
+
+### SQLServerResultSet
+
+|Method|Description|
+|:------|:----------|
+|Geometry getGeometry(int colunIndex)| Returns the value of the designated column in the current row of this ResultSet object as a com.microsoft.sqlserver.jdbc.Geometry object in the Java programming language.
+|Geometry getGeometry(String columnName)| Returns the value of the designated column in the current row of this ResultSet object as a com.microsoft.sqlserver.jdbc.Geometry object in the Java programming language.
+|Geography getGeography(int colunIndex)| Returns the value of the designated column in the current row of this ResultSet object as a com.microsoft.sqlserver.jdbc.Geography object in the Java programming language.
+|Geography getGeography(String columnName)| Returns the value of the designated column in the current row of this ResultSet object as a com.microsoft.sqlserver.jdbc.Geography object in the Java programming language.
+
+### Geometry
+
+|Method|Description|
+|:------|:----------|
+|Geometry STGeomFromText(String wkt, int srid)| Constructor for a Geometry instance from an Open Geospatial Consortium (OGC) Well-Known Text (WKT) representation augmented with any Z (elevation) and M (measure) values carried by the instance.
+|void setGeometry(int n, Geometry x)| blah.
+|void setGeometry(int n, Geometry x)| blah.
+|void setGeometry(int n, Geometry x)| blah.
+|void setGeometry(int n, Geometry x)| blah.
+
+
 ##  Limitations of Spatial Datatypes
 1. The spatial sub-datatypes **CircularString**, **CompoundCurve**, **CurvePolygon**, and **FullGlobe** are only supported starting from SQL Server 2012 and above.
 
