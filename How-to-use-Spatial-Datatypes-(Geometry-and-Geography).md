@@ -39,7 +39,7 @@ A sample script to insert a Geometry value would be:
 ``` 
 String geoWKT = "LINESTRING(1 0, 0 1, -1 0)";
 Geometry geomWKT = Geometry.STGeomFromText(geoWKT, 0);
-PreparedStatement pstmt = con.prepareStatement("insert into sampleTable values (?)");   
+SQLServerPreparedStatement pstmt = (SQLServerPreparedStatement) connection.prepareStatement("insert into sampleTable values (?)");
 pstmt.setGeometry(1, geomWKT);  
 pstmt.execute();
 ``` 
