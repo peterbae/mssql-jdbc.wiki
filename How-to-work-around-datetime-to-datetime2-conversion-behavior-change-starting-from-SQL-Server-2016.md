@@ -10,6 +10,6 @@ ALTER DATABASE database_name
 SET COMPATIBILITY_LEVEL = { 150 | 140 | 130 | 120 | 110 | 100 | 90 }
 ```
 
-Setting COMPATIBILITY_LEVEL to 120 and lower will fix this problem. More details can be found [here](https://docs.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-compatibility-level?view=sql-server-2017):
+Setting COMPATIBILITY_LEVEL to 120 and lower will fix this problem. More details can be found [here](https://docs.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-compatibility-level?view=sql-server-2017).
 
-The other way is to convert all datetime columns to datetime2(3) - however, they're not functionally equivalent. The customer should be aware of these limitations when working with datetime columns.
+The other way is to convert all datetime columns to datetime2(3) - however, they're not functionally equivalent. Users should be aware of these limitations when working with datetime columns.
